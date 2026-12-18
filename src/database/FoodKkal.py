@@ -90,6 +90,29 @@ class FoodKkalManager(DatabaseManager):
             cursor = conn.cursor()
             cursor.execute("DELETE FROM food_kkal WHERE id = ?", (product_id,)) 
             conn.commit()
+    @db_safe
+    def get_full_info_by_id(self, record_id):
+        """ Отримання всієї інформації про запис """
+        with closing(self.get_connection()) as conn:
+            cursor = conn.cursor()
+            cursor.execute("PRAGMA foreign_keys = ON")
+            cursor.execute("""
+                SELECT 
+                    f.id,
+                    p.product,
+                    f.mass,
+                    f.kkal, 
+                    f.protein, 
+                    f.carbs, 
+                    f.fat, 
+                    f.date_added,
+                    f.comment
+                FROM food_kkal f
+                JOIN products_db p ON f.product_id = p.id
+                WHERE f.id = ?
+            """,(record_id,))
+            return cursor.fetchone()
+
 
     @db_safe
     def edit_product(self, record_id, product_id, mass, kkal, protein, carbs, fat, comment=None):

@@ -57,6 +57,10 @@ class FoodService:
         # Редагування запису
         self.food_manager.edit_product(product_id)
 
+    def get_full_info_by_id(self, record_id):
+        # Повертаємо те, що отримали з бази даних
+        return self.food_manager.get_full_info_by_id(record_id)
+
 
 
 # ------------------------------------------------------------

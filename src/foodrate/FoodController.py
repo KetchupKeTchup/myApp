@@ -14,7 +14,7 @@
 """
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import QMessageBox, QTableWidgetItem,QMenu
+from PyQt6.QtWidgets import QMessageBox,QDialog, QTableWidgetItem,QMenu
 from src.foodrate.FoodService import FoodService
 from src.foodrate.FoodUi import FoodUi, AddProductDialog, EditProductDialog
 from datetime import datetime, timedelta
@@ -172,8 +172,18 @@ class FoodController:
     def edit_action(self, row_table):
         """Редагування записаного продукту"""
         table_id_item = self.ui.meals_table.item(row_table, 0)
-        dialog_window = EditProductDialog(self.ui)
-        dialog_window.exec()# відкриття вікна
+        if not table_id_item:
+            return
+        
+        full_info_for_edit = table_id_item.data(Qt.ItemDataRole.UserRole)
+        current_data = self.service.get_full_info_by_id(full_info_for_edit)
+        dialog_window = EditProductDialog(current_data,self.ui)
+        # відкриття вікна редагування
+        if dialog_window.exec() == QDialog.DialogCode.Accepted:
+            name_product = dialog_window.type_name.text()
+            mass_product = dialog_window.mass_input.value()
+            kkal_product = dialog_window.kkal_input.value()
+
         
 
     def delete_record(self, row_table):
@@ -199,8 +209,7 @@ class FoodController:
             self.update_dashboard()
 
     def full_info(self, row_table):
-        rrr = row_table
-        QMessageBox.about(self.ui, "", f"В розробці")
+        pass
 
     def set_filter_today(self):
         self.current_filter = 'today'

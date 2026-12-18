@@ -254,7 +254,7 @@ class AddProductWindow(QDialog):
 class EditProductDialog(QDialog):
     """Вікно для редагування записів"""
 
-    def __init__(self,parent=None):
+    def __init__(self, current_data, parent=None):
         super().__init__(parent)
         self.current_product_data = []
         self.new_product_data = []
@@ -267,38 +267,66 @@ class EditProductDialog(QDialog):
 
         layout = QFormLayout()
 
+        type_name_lable = QLabel("Назва продукта:")
         self.type_name = QLineEdit()
-        self.type_name.setPlaceholderText("Назва продукта")
+        self.type_name.setText(current_data[1] if current_data[1] else "Назва продукта")
 
-        self.mass_input = QLineEdit("")
-        self.mass_input.setPlaceholderText("Вага: ")
+        mass_lable = QLabel("Вага продукта:")
+        self.mass_input = QDoubleSpinBox()
+        self.mass_input.setSpecialValueText(" ")
+        self.mass_input.setMaximum(10000)
+        self.mass_input.setDecimals(1)
+        self.mass_input.setValue(current_data[2] if current_data[2] else 0)
+
+        kkal_lable = QLabel("Калорії на 100г: ")
+        self.kkal_input = QDoubleSpinBox()
+        self.kkal_input.setSpecialValueText(" ")
+        self.kkal_input.setMaximum(10000)
+        self.kkal_input.setDecimals(1)
+        self.kkal_input.setValue(current_data[3] if current_data[3] else 0)
+
+        prot_lable = QLabel("Протеїн на 100г: ")
+        self.prot_input = QDoubleSpinBox()
+        self.prot_input.setSpecialValueText(" ")
+        self.prot_input.setMaximum(10000)
+        self.prot_input.setDecimals(1)
+        self.prot_input.setValue(current_data[4] if current_data[4] else 0)
+
+        carbs_lable = QLabel("Вугливоди на 100г: ")
+        self.carbs_input = QDoubleSpinBox()
+        self.carbs_input.setSpecialValueText(" ")
+        self.carbs_input.setMaximum(10000)
+        self.carbs_input.setDecimals(1)
+        self.carbs_input.setValue(current_data[5] if current_data[5] else 0)
+
+        fat_lable = QLabel("Жири на 100г: ")
+        self.fat_input = QDoubleSpinBox()
+        self.fat_input.setSpecialValueText(" ")
+        self.fat_input.setMaximum(10000)
+        self.fat_input.setDecimals(1)
+        self.fat_input.setValue(current_data[6] if current_data[6] else 0)
+
+
+        if current_data[7]:
+            date_lable = QLabel(f"Дата додавання: {current_data[7]}" )
+        else:
+            date_lable = QLabel(f"Дата додавання: невідома" )
         
-        self.kkal_input = QLineEdit("")
-        self.kkal_input.setPlaceholderText("Калорійність: ")
-        
-        self.prot_input = QLineEdit("")
-        self.prot_input.setPlaceholderText("Білок: ")
-        
-        self.carbs_input = QLineEdit("")
-        self.carbs_input.setPlaceholderText("Вугливоди: ")
-        
-        self.fat_input = QLineEdit("")
-        self.fat_input.setPlaceholderText("Жири: ")
-        
-        layout.addRow(self.type_name)
-        layout.addRow(self.mass_input)
-        layout.addRow(self.kkal_input)
-        layout.addRow(self.prot_input)
-        layout.addRow(self.carbs_input)
-        layout.addRow(self.fat_input)
+        layout.addWidget(type_name_lable); layout.addRow(self.type_name)  
+        layout.addWidget(mass_lable);      layout.addRow(self.mass_input)
+        layout.addWidget(kkal_lable);      layout.addRow(self.kkal_input)
+        layout.addWidget(prot_lable);      layout.addRow(self.prot_input)
+        layout.addWidget(carbs_lable);     layout.addRow(self.carbs_input)
+        layout.addWidget(fat_lable);       layout.addRow(self.fat_input)
+        layout.addWidget(date_lable)
 
         main_layout.addLayout(layout)
 
-        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Yes | QDialogButtonBox.StandardButton.No)
-        self.buttons.accepted.connect(self.accept)
-        self.buttons.rejected.connect(self.reject)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Yes | QDialogButtonBox.StandardButton.No)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
         
-        main_layout.addWidget(self.buttons)
+        main_layout.addWidget(buttons)
 
 
 
